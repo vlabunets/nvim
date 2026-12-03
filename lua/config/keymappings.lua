@@ -42,6 +42,10 @@ keymap("n", "<D-s>", format_and_save, { silent = true, desc = "Format and save f
 keymap("i", "<C-s>", "<Esc><C-s>", { remap = true, silent = true, desc = "Format and save file" })
 keymap("i", "<D-s>", "<Esc><D-s>", { remap = true, silent = true, desc = "Format and save file" })
 
+-- Exit insert mode by pressing j and k together (either order); doesn't save
+keymap("i", "jk", "<Esc>", { silent = true, desc = "Exit insert mode" })
+keymap("i", "kj", "<Esc>", { silent = true, desc = "Exit insert mode" })
+
 -- Remove highlights
 keymap("n", "<CR>", ":noh<CR><CR>", { silent = true, desc = "Clear search highlight" })
 keymap("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
