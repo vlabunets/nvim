@@ -70,7 +70,7 @@ def expand(keys):
         if is_range:  # "M-1 … 9" keeps the modifier of the first key
             prefix = re.match(r"(?:[CMSD]-)?", first[-1]).group()
             alternatives.append(first[:-1] + [prefix + group[-1]])
-        elif group[0] == "SPC":
+        elif group[0] == "SPC" and len(group) > 1:
             alternatives.append(group)
         else:
             alternatives.append(first[: len(first) - len(group)] + group)
