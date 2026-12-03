@@ -144,6 +144,21 @@ return {
 				sources = {
 					gh_issue = {},
 					gh_pr = {},
+					-- "auth  *.spec.ts": two spaces, then file globs (utils/grep_filter.lua)
+					grep = {
+						filter = { transform = function(...) return require("utils.grep_filter").grep_transform(...) end },
+					},
+					grep_buffers = {
+						filter = { transform = function(...) return require("utils.grep_filter").grep_transform(...) end },
+					},
+					files = {
+						filter = { transform = function(...) return require("utils.grep_filter").files_transform(...) end },
+						transform = function(...) return require("utils.grep_filter").files_item()(...) end,
+					},
+					smart = {
+						filter = { transform = function(...) return require("utils.grep_filter").files_transform(...) end },
+						transform = function(...) return require("utils.grep_filter").files_item("unique_file")(...) end,
+					},
 					projects = {
 						patterns = Nvim.plugins.projects.patterns,
 						dev = Nvim.plugins.projects.dev,
