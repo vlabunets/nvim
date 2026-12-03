@@ -149,7 +149,8 @@ return {
 						filter = { transform = function(...) return require("utils.grep_filter").grep_transform(...) end },
 					},
 					grep_buffers = {
-						filter = { transform = function(...) return require("utils.grep_filter").grep_transform(...) end },
+						filter = { transform = function(...) return require("utils.grep_filter").grep_buffers_transform(...) end },
+						transform = function(...) return require("utils.grep_filter").files_item()(...) end,
 					},
 					files = {
 						filter = { transform = function(...) return require("utils.grep_filter").files_transform(...) end },

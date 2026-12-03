@@ -10,6 +10,7 @@
 -- grep:  the filters become ripgrep -g globs (snacks' own "pattern -- <rg args>" syntax still
 --        works and is left untouched).
 -- files: the text before the spaces is fuzzy-matched as usual; files are filtered by the globs.
+-- grep_buffers: filtered like files, because rg ignores -g for files passed to it by name.
 
 local M = {}
 
@@ -39,11 +40,17 @@ local function split(str)
 	return text, tokens
 end
 
+--- snacks' own "pattern -- <rg args>" syntax
+---@param search string
+local function has_rg_args(search)
+	return search:find("%s%-%-%s") or search:find("%s%-%-$")
+end
+
 --- grep: "auth  *.spec.ts" -> "auth -- -g *.spec.ts"
 ---@type fun(picker:snacks.Picker, filter:snacks.picker.Filter):boolean?
 function M.grep_transform(_, filter)
 	local search = filter.search
-	if search:find("%s%-%-%s") or search:find("%s%-%-$") then
+	if has_rg_args(search) then
 		return
 	end
 	local text, tokens = split(search)
@@ -100,11 +107,17 @@ local function compile(tokens)
 	end
 end
 
---- files: strip the filters from the fuzzy pattern and keep them on the filter for M.files_item
----@type fun(picker:snacks.Picker, filter:snacks.picker.Filter):boolean?
-function M.files_transform(picker, filter)
-	local text, tokens = split(filter.pattern)
-	filter.pattern = text
+--- Strip the filters from `filter[field]` and keep them on the filter for M.files_item
+---@param picker snacks.Picker
+---@param filter snacks.picker.Filter
+---@param field "pattern"|"search"
+---@return boolean changed
+local function strip_filters(picker, filter, field)
+	local text, tokens = filter[field], {}
+	if field == "pattern" or not has_rg_args(text) then
+		text, tokens = split(text)
+	end
+	filter[field] = text
 	local key = table.concat(tokens, " ")
 	filter.file_globs = #tokens > 0 and compile(tokens) or nil
 	-- re-run the finder only when the filters change, not on every keystroke
@@ -113,7 +126,19 @@ function M.files_transform(picker, filter)
 	return changed
 end
 
---- files: item transform that drops files not matching the filters.
+--- files: the filters follow the fuzzy pattern
+---@type fun(picker:snacks.Picker, filter:snacks.picker.Filter):boolean?
+function M.files_transform(picker, filter)
+	return strip_filters(picker, filter, "pattern")
+end
+
+--- grep_buffers: the filters follow the live search
+---@type fun(picker:snacks.Picker, filter:snacks.picker.Filter):boolean?
+function M.grep_buffers_transform(picker, filter)
+	return strip_filters(picker, filter, "search")
+end
+
+--- files, grep_buffers: item transform that drops files not matching the filters.
 --- `base` is the source's own transform (for example "unique_file" in the smart picker).
 ---@param base? string|snacks.picker.transform
 ---@return snacks.picker.transform
