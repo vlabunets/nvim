@@ -14,6 +14,7 @@ P1 = [
     [
         ("Essentials", BLUE, [
             ("C-s", "Format and save file", "n i"),
+            ("jk / kj", "Exit insert mode", "i"),
             ("CR", "Clear search highlight", ""),
             ("H / BS", "First non-blank char of line", ""),
             ("x / X", "Delete char (no yank)", "n v"),
@@ -78,6 +79,8 @@ P1 = [
     [
         ("Files & Search", YELLOW, [
             ("C-p", "Smart file finder", ""),
+            ("P", "Live grep", ""),
+            ("␣␣ {glob}", "After search text: filter files (C-p, P, SPC s f/o)", ""),
             ("C-e", "File explorer", ""),
             ("SPC y", "Yazi at current file", "n v"),
             ("SPC c w", "Yazi at working directory", ""),
@@ -148,7 +151,7 @@ P1 = [
             ("Tab", "Accept · next snippet field · apply Copilot NES", "i"),
             ("S-Tab", "Prev item / snippet field", "i"),
             ("C-Space", "Show completion", "i"),
-            ("S-j / S-k", "Scroll docs down / up", "i"),
+            ("C-f / C-b", "Scroll docs down / up", "i"),
             ("Tab", "Jump to / apply Copilot NES suggestion", ""),
         ]),
         ("Git", RED, [

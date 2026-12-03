@@ -363,6 +363,15 @@ Renaming or moving a file (in the Snacks explorer or yazi) asks the language ser
 | `]t`         | Next TODO comment                  |
 | `[t`         | Previous TODO comment              |
 
+**Filter by file:** in `<C-p>`, `P`, `SPC s f` and `SPC s o`, type two spaces after the search text, then one or more file filters:
+
+| Type this               | To search for `auth` in                             |
+|-------------------------|-----------------------------------------------------|
+| `auth  *.spec.ts`       | `*.spec.ts` files                                   |
+| `auth  *.ts !*.spec.ts` | `.ts` files, except specs                           |
+| `auth  components`      | Files or directories with `components` in the name  |
+| `auth  src/**/*.ts`     | Paths matching the glob, relative to the cwd        |
+
 </details>
 
 <details>
@@ -712,6 +721,7 @@ Available in `package.json` buffers:
 |--------------------|----------------------------------------------------------------------------------|
 | `<S-q>`            | Smartly close current buffer without breaking UI                                 |
 | `<C-s>` / `<D-s>`  | Format and save (plain `:w` saves without formatting)                            |
+| `jk` / `kj` (insert) | Exit insert mode (doesn't save)                                                |
 | `<D-q>` / `<D-w>`  | Close buffer (macOS Cmd+Q/W)                                                    |
 | `<D-d>` / `<D-u>`  | Half-page scroll down/up (macOS Cmd+D/U)                                        |
 | `]]` / `[[`        | Next / previous buffer (`gn` also goes to the next one)                          |
