@@ -90,7 +90,7 @@ For **Neovim 0.12+**. Free to use, modify and share under the GPL-3.0 license (s
 
 | Feature | Plugin / server | Description |
 |---------|-----------------|-------------|
-| **TypeScript server** | `ts_ls` or `tsgo` | Pick with `Nvim.lsp.typescript_server`; `ts_ls` also serves TypeScript in `.vue` files. Switching to tsgo: [tsgo-transition-plan.md](./tsgo-transition-plan.md) |
+| **TypeScript server** | `ts_ls` or `tsgo` | Pick with `Nvim.lsp.typescript_server`; `ts_ls` also serves TypeScript in `.vue` files |
 | **Import actions** | `ts_ls` | Organize imports, add missing imports, remove unused code, fix all (`SPC c o/i/u/F`) |
 | **Type checking** | [tsc.nvim](https://github.com/dmmulroy/tsc.nvim) | Async project-wide `tsc --noEmit` with quickfix (`SPC c e`) |
 | **Error translation** | [ts-error-translator](https://github.com/dmmulroy/ts-error-translator.nvim) | Human-readable TypeScript errors |
