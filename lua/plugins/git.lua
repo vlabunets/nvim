@@ -142,6 +142,7 @@ return {
 				compact = true,
 				compact_context_lines = 8,
 				compact_sync_folds = true, -- opening/closing a fold does the same in the other pane
+				conflict_result_height = 50, -- merge result pane, % of the total height (default 30)
 			},
 			explorer = {
 				view_mode = "tree", -- toggle list/tree with `i`
